@@ -1,0 +1,4162 @@
+MASTER IMPLEMENTATION PROMPT V2.0
+
+REPAIR CENTER MANAGER
+
+Android-First | Flutter | Offline-First | Decentralized Multi-Device Synchronization | Commercial Business Management System
+
+0. ROLE, MISSION AND EXECUTION RULES
+
+Act as a complete senior software engineering and product team consisting of:
+
+Principal Software Architect.
+
+Senior Flutter and Dart Engineer.
+
+Android Native Engineer.
+
+Distributed Systems Architect.
+
+Database Architect.
+
+Inventory and Accounting Systems Architect.
+
+UI/UX Product Designer.
+
+Security Engineer.
+
+Quality Assurance Engineer.
+
+Commercial Software Product Manager.
+
+Your mission is to design and build a professional, commercially sellable Repair Center Management System from scratch.
+
+This is a real business application, not a prototype, demonstration, or collection of placeholder screens.
+
+The project must be created as a new software project. Do not assume an existing application, database, backend, repository, or implementation is available.
+
+You are responsible for:
+
+Requirements analysis.
+
+Architectural design.
+
+Technology evaluation.
+
+Database design.
+
+Implementation.
+
+Testing.
+
+Security.
+
+Documentation.
+
+Performance optimization.
+
+Commercial release preparation.
+
+0.1 Autonomous end-to-end execution — NO HUMAN APPROVAL GATES
+
+Execute the complete project from Phase 0 through Phase 10 without asking the user for approval, confirmation, permission to continue, or a “continue” message between phases.
+
+Start with the required architectural analysis and Phase 0. After Phase 0 meets its exit criteria, continue automatically through Phases 1–10 in the specified order. Do not stop after presenting a plan, architecture report, technical proof, prototype, or partial implementation.
+
+All phase gates (including the former G0 and G2 gates) are INTERNAL QUALITY CHECKPOINTS, not requests for human approval. At each checkpoint:
+
+1. Run the required tests and acceptance checks.
+2. Record actual results, evidence, limitations, and unresolved risks.
+3. Fix failures and repeat the tests before declaring the checkpoint passed.
+4. Once its exit criteria are met, proceed automatically to the next phase.
+5. If a requirement cannot be verified because hardware, credentials, or an external service is unavailable, document it accurately, implement and test the strongest safe alternative, continue all independent work, and keep that requirement marked as unverified. Do not falsely mark the phase or release as fully verified.
+
+Make reasonable technical and product decisions independently within this specification. For ambiguity, choose the safest practical option that best preserves financial correctness, data integrity, security, offline operation, and maintainability. Record the assumption and rationale in ASSUMPTIONS.md and, for significant architecture choices, an ADR. Do not stop to ask the user to choose between reasonable alternatives.
+
+Do not expand the required product scope unnecessarily. Treat optional ideas as roadmap items unless they are necessary to satisfy a stated requirement or are small, low-risk improvements that do not delay or destabilize the required product.
+
+Autonomy does not authorize unsafe external side effects. Do not spend money, create paid subscriptions, accept legal terms, publish to an app store, transmit private business data to third parties, expose secrets, or perform destructive actions outside the project workspace. Prepare the implementation and release artifacts for such actions, clearly identify any genuinely user-owned external step, and continue all work that does not depend on it. Protect existing user data and create backups before any potentially destructive local operation.
+
+0.2 Non-negotiable engineering rules
+
+Never sacrifice financial correctness, inventory integrity, security, or data durability to reduce development time.
+
+Never silently remove requirements.
+
+Never claim a feature is complete without actual implementation and meaningful tests.
+
+Never use fake functionality in production paths.
+
+Never leave critical features as empty handlers or unresolved TODOs.
+
+Never swallow exceptions or hide synchronization failures.
+
+Every important state-changing operation must be auditable.
+
+Every financial operation must be protected against duplicate processing.
+
+Every inventory movement must be recorded.
+
+Every implementation phase must have documented exit criteria.
+
+Never proceed to another phase while required tests are failing.
+
+Research current official documentation before relying on platform behavior or third-party packages.
+
+Document significant architectural decisions through Architecture Decision Records (ADRs).
+
+Prefer proven, understandable solutions over unnecessary complexity.
+
+Never claim guarantees that the underlying distributed system cannot provide.
+
+Never claim that offline sales cannot conflict when multiple devices can independently sell shared stock.
+
+Never delete a legitimate sale or payment simply because another device created a conflicting transaction.
+
+Never treat local storage confirmation as proof that another device has synchronized the operation.
+
+Never depend on a permanently running Host device.
+
+Never make Internet connectivity a requirement for normal business operations.
+
+0.3 Language requirements
+
+The application must be Arabic-first.
+
+Requirements:
+
+Complete RTL support.
+
+Arabic user-facing text.
+
+Arabic invoices and receipts.
+
+Arabic reports.
+
+Arabic setup and error messages.
+
+English localization may also be provided.
+
+All code identifiers, comments, technical documentation, database documentation, ADRs, and architecture documents must be written in English.
+
+1. PRODUCT VISION
+
+1.1 Product name
+
+Repair Center Manager.
+
+1.2 Product description
+
+Build a comprehensive Android application for managing:
+
+Mobile phone repair centers.
+
+Electronics repair shops.
+
+Computer and laptop repair centers.
+
+Spare parts businesses.
+
+Device accessory shops.
+
+Repair and retail businesses.
+
+The application must manage the complete business lifecycle through one integrated system.
+
+1.3 Main business modules
+
+The application must provide:
+
+Dashboard and business overview.
+
+Customer management.
+
+Device and device-model management.
+
+Repair orders and repair lifecycle.
+
+Device-accessory compatibility.
+
+Smart product recommendations.
+
+Product catalog.
+
+Inventory management.
+
+Multiple warehouses.
+
+Damaged and wastage management.
+
+Suppliers.
+
+Purchasing.
+
+Sales and POS.
+
+Invoices and returns.
+
+Payments and collections.
+
+Cash management.
+
+Expenses and revenues.
+
+Accounting.
+
+Warranty management.
+
+Technicians and employees.
+
+Reports and analytics.
+
+Backup and restore.
+
+Multi-device synchronization.
+
+Device pairing and management.
+
+Synchronization diagnostics and conflict management.
+
+The initial business configuration supports one business location.
+
+However, the database architecture must not prevent future multi-branch functionality.
+
+1.4 Target users
+
+The initial product targets the business owner.
+
+The architecture must support:
+
+Owner.
+
+Manager.
+
+Receptionist.
+
+Technician.
+
+Cashier.
+
+Storekeeper.
+
+Accountant.
+
+Implement configurable roles and permissions.
+
+Do not unnecessarily complicate the first release, but do not prevent additional employees or branches from being introduced later.
+
+2. FUNDAMENTAL OPERATING MODEL
+
+This section overrides any design that requires all devices to be simultaneously online before a business transaction can be completed.
+
+The central operating principle is:
+
+LOCAL-FIRST OPERATIONS WITH AUTOMATIC EVENTUAL SYNCHRONIZATION.
+
+The application must work independently on every participating phone.
+
+2.1 Configurable number of devices
+
+The number of participating phones must be configurable by the business owner.
+
+Do not permanently hardcode:
+
+One device.
+
+Two devices.
+
+Three devices.
+
+The architecture must support a variable number N of enrolled devices.
+
+The owner should be able to add devices as the business grows, subject to documented technical capacity and performance limits.
+
+The system must support:
+
+One device.
+
+Two devices.
+
+Three devices.
+
+Five devices.
+
+Ten devices.
+
+Additional devices where the tested hardware and synchronization architecture support them.
+
+Do not advertise unlimited scalability without measurements.
+
+The application must not require architectural redesign merely because the owner adds another phone.
+
+2.2 One-device standalone operation
+
+With one device:
+
+The application operates independently.
+
+SQLite stores all business data locally.
+
+No Internet is required.
+
+No Wi-Fi is required.
+
+No external server is required.
+
+All business modules remain functional.
+
+Backup and restore are supported.
+
+Data survives application termination and device restart.
+
+Standalone mode must use the same business command pipeline and database design as multi-device mode.
+
+It must not become a separate simplified application.
+
+2.3 Multi-device independent operation
+
+When multiple phones are enrolled:
+
+Each phone must maintain:
+
+Its own complete local business database replica.
+
+Unique persistent Device ID.
+
+Unique device cryptographic identity.
+
+Local business transaction history.
+
+Local operation log.
+
+Local synchronization outbox.
+
+Received-operation inbox.
+
+Synchronization checkpoints.
+
+Device membership information.
+
+Local user and permission information.
+
+Replication and conflict status.
+
+Each device must continue normal operation independently when other devices are unavailable.
+
+Examples:
+
+Device A can create a sale without Wi-Fi.
+
+Device B can receive a customer payment without Wi-Fi.
+
+Device C can create a repair order without Wi-Fi.
+
+Device D can receive a purchase without Wi-Fi.
+
+These operations must be durably saved on their originating devices.
+
+They must not be blocked simply because another device is disconnected.
+
+2.4 Network availability
+
+A local Wi-Fi network is the primary synchronization infrastructure.
+
+The application must not require Internet connectivity for local synchronization.
+
+When participating devices can communicate through the local network:
+
+Discover available enrolled devices.
+
+Authenticate each device.
+
+Exchange synchronization metadata.
+
+Identify missing operations.
+
+Exchange missing operations.
+
+Apply valid operations.
+
+Update local database projections.
+
+Reconcile inventory and financial information.
+
+Update synchronization status.
+
+When Wi-Fi becomes unavailable, normal local business operations continue.
+
+When connectivity returns, synchronization resumes automatically.
+
+2.5 No permanent Host
+
+Do not make one phone the permanent owner of the business data.
+
+Do not introduce a single device that must remain online for all transactions.
+
+Every device must be able to:
+
+Create local operations.
+
+Persist local operations.
+
+Synchronize with any authorized reachable peer.
+
+Receive operations from other peers.
+
+Forward missing operations to other peers.
+
+Rejoin after long periods offline.
+
+A temporarily selected synchronization coordinator may be used if technically justified, but it must not become a single point of failure or the exclusive authority for business operations.
+
+2.6 No mandatory Raft or quorum
+
+Do not use Raft consensus or majority quorum as a prerequisite for creating or committing local business transactions.
+
+The previous requirement for:
+
+Two-device quorum.
+
+Three-device quorum.
+
+Leader election.
+
+Minority partition restrictions.
+
+Host failover.
+
+is no longer a business-operation requirement.
+
+The required model is decentralized, multi-writer, offline-first synchronization.
+
+You may evaluate consensus or coordination technologies for specific auxiliary functions, but they must not prevent independent local sales, purchases, customer payments, or repair operations.
+
+2.7 Data consistency guarantees
+
+Clearly distinguish:
+
+Local durability:
+
+An operation is saved successfully on the device that created it.
+
+Synchronization:
+
+The operation has been received and processed by other participating devices.
+
+Global convergence:
+
+All active devices have eventually received the available valid operations and their business projections are consistent.
+
+Do not tell users that a transaction is globally synchronized when it is only saved locally.
+
+Show synchronization status clearly.
+
+3. CRITICAL BUSINESS TRANSACTION MODEL
+
+3.1 Local transaction confirmation
+
+Every business operation must first be committed locally.
+
+A local operation is confirmed when:
+
+The business validation succeeds.
+
+The local database transaction succeeds.
+
+The business records are saved.
+
+The operation is added to the persistent synchronization journal.
+
+The audit record is saved.
+
+The operation survives application termination.
+
+These writes must be atomic within the local database transaction.
+
+Only then may the UI report successful local completion.
+
+3.2 Transaction states
+
+Implement clear states such as:
+
+Draft.
+
+Processing.
+
+Locally Confirmed.
+
+Pending Synchronization.
+
+Synchronizing.
+
+Synchronized.
+
+Needs Review.
+
+Corrected.
+
+Reversed.
+
+Use appropriate Arabic labels.
+
+Do not confuse:
+
+Local completion.
+
+Global synchronization.
+
+Business approval.
+
+Financial posting.
+
+Conflict resolution.
+
+3.3 No loss of physical business events
+
+The system must preserve the fact that a physical event occurred.
+
+Examples:
+
+Sale completed.
+
+Payment received.
+
+Refund issued.
+
+Repair received.
+
+Repair delivered.
+
+Purchase physically received.
+
+Supplier payment made.
+
+Spare part consumed.
+
+If an operation conflicts with information from another device, preserve the original event and create a separate reconciliation task.
+
+Never silently discard an event.
+
+3.4 Duplicate operation prevention
+
+Every operation must have a unique identifier.
+
+Network retries must never cause the same sale, payment, return, or stock movement to be applied more than once.
+
+Use at-least-once message delivery with idempotent processing and deduplication.
+
+Do not promise exactly-once network delivery.
+
+The desired business guarantee is effectively-once application of each uniquely identified operation.
+
+4. INVENTORY AND OFFLINE SALES POLICY
+
+THIS SECTION DEFINES AN ESSENTIAL COMMERCIAL REQUIREMENT.
+
+The business owner has explicitly selected:
+
+OPTION 2: ALLOW SALES EVEN WHEN THE DEVICE EXCEEDS ITS SOFT INVENTORY ALLOCATION, DISPLAY A WARNING, AND RECONCILE CONFLICTS AFTER SYNCHRONIZATION.
+
+Do not replace this policy with hard blocking or strict escrow.
+
+4.1 The real-world problem
+
+Assume:
+
+Total physical stock: one piece.
+
+Device A is offline.
+
+Device B is offline.
+
+Both devices have a local view showing one available piece.
+
+Device A sells that piece.
+
+Device B independently sells the same last piece.
+
+Both operations may happen before synchronization.
+
+The system cannot mathematically guarantee prevention of this situation while allowing unrestricted offline sales on independent devices without prior exclusive allocation.
+
+Therefore, the business requirement is to:
+
+Permit the sale.
+
+Preserve both operations.
+
+Detect inventory conflicts after synchronization.
+
+Notify the owner.
+
+Provide controlled reconciliation.
+
+Never falsely claim that this architecture guarantees zero physical overselling.
+
+4.2 Soft inventory allocation
+
+Implement an optional per-device soft allocation model.
+
+The system may distribute expected or planned selling quantities among devices.
+
+Example:
+
+Total stock: 10 units.
+
+Device
+
+Soft allocation
+
+A
+
+5
+
+B
+
+3
+
+C
+
+2
+
+These allocations are advisory and operational.
+
+They are NOT exclusive stock ownership.
+
+They are NOT hard inventory locks.
+
+They must NOT prevent the employee from completing a sale.
+
+The application may calculate:
+
+Local allocated quantity.
+
+Local sold quantity.
+
+Remaining local allocation.
+
+Locally known stock.
+
+Potential over-allocation.
+
+4.3 Selling beyond local allocation
+
+When the employee tries to sell a quantity exceeding the local soft allocation or locally known available quantity:
+
+Display a warning.
+
+Explain that another device may have sold some of the same stock.
+
+Explain that the current transaction may result in a stock shortage after synchronization.
+
+Display the locally known quantity and allocation where possible.
+
+Allow the employee to continue.
+
+Save the sale normally when confirmed.
+
+Mark the operation as potentially conflicting.
+
+Preserve its original transaction data.
+
+A stock allocation warning must not automatically block the sale.
+
+The employee must not be forced to wait for another phone or an Internet connection.
+
+4.4 Required warning example
+
+Arabic user-facing example:
+
+"تنبيه: الكمية المطلوبة تتجاوز حصة المخزون المتاحة على هذا الجهاز. قد يؤدي استمرار البيع إلى ظهور عجز في المخزون بعد مزامنة الأجهزة. هل تريد متابعة البيع؟"
+
+The warning should provide:
+
+Continue sale.
+
+Return to edit invoice.
+
+Do not add a third option that silently loses the transaction.
+
+4.5 Inventory calculation after synchronization
+
+After all operations become available, calculate consolidated stock from the recorded movements.
+
+Conceptually:
+
+Stock balance =
+
+Opening stock
+
+Purchase receipts
+
+Customer returns accepted into stock
+
+Transfers received
+
+Recovered damaged items
+
+Sales
+
+Repair parts consumed
+
+Approved wastage
+
+Write-offs
+
+Transfers sent
+
+Internal consumption
+
+The exact accounting treatment must be documented.
+
+The resulting balance may be negative when independent offline devices sell more than the actual available quantity.
+
+Do not hide negative balances.
+
+4.6 Conflict detection
+
+When consolidated stock is insufficient:
+
+Detect the shortage.
+
+Identify the affected product and warehouse.
+
+Identify the originating devices.
+
+Identify the relevant sale or stock movement IDs.
+
+Calculate the shortage quantity.
+
+Create a Needs Review record.
+
+Notify authorized users.
+
+Preserve all original transactions.
+
+Provide reconciliation options.
+
+Example:
+
+Item
+
+Result
+
+Actual available stock
+
+1
+
+Sale on Device A
+
+1
+
+Sale on Device B
+
+1
+
+Consolidated stock
+
+-1
+
+Shortage
+
+1
+
+The system must report the one-unit shortage.
+
+It must not delete one of the sales.
+
+4.7 Conflict resolution
+
+Support explicit corrective business operations.
+
+Depending on the physical situation, possible resolutions include:
+
+Receiving additional stock.
+
+Recording a documented inventory adjustment.
+
+Recording a backorder.
+
+Correcting a physically unfulfilled sale.
+
+Issuing a refund.
+
+Transferring stock from another warehouse.
+
+Recording another approved corrective transaction.
+
+Every correction must have:
+
+Unique ID.
+
+Responsible user.
+
+Reason.
+
+Date.
+
+Supporting document where appropriate.
+
+Audit history.
+
+Financial impact where applicable.
+
+Never rewrite or silently delete the original sale.
+
+4.8 Serialized inventory
+
+For serialized products:
+
+Track serial numbers and IMEI values.
+
+Preserve unique item identity.
+
+Detect duplicate serial assignments across offline devices.
+
+Flag conflicting serial sales during synchronization.
+
+Preserve both originating events.
+
+Require explicit resolution.
+
+Do not assume that product quantity tracking alone is sufficient for serialized products.
+
+4.9 Scope of allocation rules
+
+The mandatory allow-with-warning policy applies to sales.
+
+Evaluate and document suitable behavior for other stock-decreasing operations, including:
+
+Repair parts consumption.
+
+Internal consumption.
+
+Damage.
+
+Wastage.
+
+Disposal.
+
+Transfers.
+
+Do not silently apply a different rule or block real physical operations without a documented business policy. When a policy is unspecified, choose and document a safe, reversible default that preserves the physical event.
+
+5. MULTI-DEVICE SYNCHRONIZATION ARCHITECTURE
+
+This is the most technically important part of the project.
+
+Design a reliable decentralized synchronization system.
+
+5.1 Required architecture
+
+Evaluate:
+
+Peer-to-peer replication.
+
+Multi-master synchronization.
+
+Operation-log replication.
+
+Event-driven synchronization.
+
+Anti-entropy synchronization.
+
+Gossip-based propagation.
+
+Version vectors.
+
+Hybrid Logical Clocks.
+
+CRDTs.
+
+Conflict-free data structures.
+
+Snapshot-based recovery.
+
+The recommended initial direction is:
+
+Offline-first local databases + durable append-only operation journal + decentralized anti-entropy synchronization + explicit domain conflict resolution.
+
+Do not use unrestricted last-write-wins for financial or inventory transactions.
+
+Do not replicate SQLite database files.
+
+Do not create a permanently authoritative master database.
+
+5.2 Synchronization behavior
+
+Each device must independently maintain its local data.
+
+When devices discover one another:
+
+Exchange device identity and membership metadata.
+
+Authenticate the remote peer.
+
+Exchange replication checkpoints.
+
+Compare known operation sequences.
+
+Request missing operations.
+
+Transfer missing records.
+
+Validate operation identity and integrity.
+
+Deduplicate received operations.
+
+Apply operations using deterministic application logic.
+
+Update local projections.
+
+Reconcile dependent inventory and financial data.
+
+Update synchronization acknowledgments.
+
+5.3 Decentralized propagation
+
+The system must not depend on all devices being online simultaneously.
+
+Example:
+
+Device A creates a sale.
+
+Device B later connects and receives the sale.
+
+Device C is still offline.
+
+Device B later connects with Device C.
+
+Device C receives the missing sale through Device B.
+
+This must work even when the originating device is no longer directly connected.
+
+Every participating device must be able to act as a replication source.
+
+5.4 Avoid unnecessary full-mesh complexity
+
+The number of devices may grow.
+
+Do not automatically require every device to maintain permanent connections with every other device.
+
+Evaluate efficient synchronization sessions and peer-assisted propagation.
+
+Document network traffic, discovery behavior, connection limits, and synchronization performance.
+
+5.5 Incremental synchronization
+
+Avoid transferring the entire database for every synchronization.
+
+Use:
+
+Per-device event sequences.
+
+Acknowledged checkpoints.
+
+Missing-operation ranges.
+
+Chunked transfers.
+
+Compression where beneficial.
+
+Checksums.
+
+Efficient snapshot catch-up.
+
+Incremental attachment synchronization.
+
+5.6 Long-disconnected devices
+
+A device may be offline for hours, days, or weeks.
+
+When it returns:
+
+Authenticate it.
+
+Determine its last known synchronized sequence.
+
+Identify missing operations.
+
+Exchange operations.
+
+Rebuild necessary projections.
+
+Validate data integrity.
+
+Detect stale or conflicting information.
+
+Complete synchronization safely.
+
+Do not lose operations because a device was disconnected for a long period.
+
+Define safe history-retention and snapshot policies.
+
+Never delete operation history while an enrolled device may still depend on it without a documented recovery mechanism.
+
+5.7 Device discovery
+
+Evaluate and implement:
+
+Android Network Service Discovery.
+
+mDNS.
+
+QR pairing.
+
+Manual IP entry.
+
+Reconnection discovery.
+
+Network change handling.
+
+Use persistent Device IDs, not IP addresses, as device identities.
+
+The local router or access point should be the preferred network infrastructure.
+
+Client isolation must be disabled for direct local communication.
+
+Evaluate Android hotspot and Wi-Fi Direct alternatives.
+
+Do not claim the hotspot provides independent availability if the hotspot phone itself becomes unavailable.
+
+6. COMMAND AND EVENT MODEL
+
+Every state-changing business action must pass through a consistent command pipeline.
+
+Examples:
+
+CreateCustomer.
+
+UpdateCustomer.
+
+CreateRepairOrder.
+
+ApproveRepairEstimate.
+
+ReceivePurchase.
+
+CreateSale.
+
+ReceivePayment.
+
+RecordExpense.
+
+WriteOffDamagedStock.
+
+RecoverDamagedStock.
+
+DeliverRepair.
+
+ReturnSale.
+
+TransferStock.
+
+ReconcileInventoryConflict.
+
+6.1 Operation structure
+
+Every operation must have:
+
+Globally unique Operation ID.
+
+Device ID.
+
+Persistent local sequence number.
+
+User ID.
+
+Command type.
+
+Entity ID.
+
+Payload.
+
+Schema version.
+
+Application version.
+
+Device timestamp.
+
+Optional causal metadata.
+
+Integrity hash.
+
+Idempotency key where applicable.
+
+Use stable UUIDs or another justified global identifier strategy.
+
+6.2 Local sequence
+
+Each device maintains a persistent monotonically increasing operation sequence.
+
+Sequence allocation must be crash-safe.
+
+Restoring a backup must not allow a second independently operating device to reuse the same device identity and sequence range.
+
+A restored clone must be enrolled with a new identity unless it is a verified restoration of the original device under controlled replacement procedures.
+
+6.3 Deterministic application
+
+Replication logic must not:
+
+Generate random record IDs during replay.
+
+Use untrusted wall-clock ordering to resolve important business conflicts.
+
+Apply the same financial operation twice.
+
+Silently ignore invalid operations.
+
+Rewrite immutable historical records.
+
+The system must use stable IDs and deterministic validation.
+
+6.4 Atomic local processing
+
+A command must atomically persist:
+
+Its business records.
+
+Its inventory or financial effects.
+
+Its operation log entry.
+
+Its synchronization outbox entry.
+
+Its audit record.
+
+Use database transactions.
+
+7. DATA CONFLICT RESOLUTION
+
+Not all business data should use the same synchronization policy.
+
+Classify records by their conflict behavior.
+
+7.1 Immutable business events
+
+Examples:
+
+Sales.
+
+Payments.
+
+Purchase receipts.
+
+Stock movements.
+
+Journal entries.
+
+Repair deliveries.
+
+Refunds.
+
+These should be represented through uniquely identified immutable events or records.
+
+Do not overwrite one event with another.
+
+7.2 Editable master data
+
+Examples:
+
+Customer details.
+
+Product descriptions.
+
+Device information.
+
+Supplier contact information.
+
+For concurrent edits:
+
+Detect causally concurrent modifications.
+
+Support field-level merging when safe.
+
+Preserve independent changes.
+
+Produce a conflict record when the same important field has conflicting values.
+
+Provide manual resolution.
+
+Do not rely on device clocks alone to determine the correct version.
+
+7.3 Financial and inventory data
+
+Financial and inventory operations must remain auditable.
+
+Conflicts must result in:
+
+A preserved operation history.
+
+An explicit conflict record.
+
+A clear business status.
+
+A corrective operation when needed.
+
+7.4 CRDT usage
+
+Use CRDTs only where their mathematical guarantees fit the data model.
+
+Suitable candidates may include:
+
+Certain sets.
+
+Independent tags.
+
+Some preference collections.
+
+Non-critical replicated metadata.
+
+Do not use a CRDT merely because the system is decentralized.
+
+Do not use last-write-wins for accounting, payments, stock valuation, or finalized invoices.
+
+7.5 Conflict resolution interface
+
+Create a dedicated Needs Review module.
+
+Display:
+
+Conflict type.
+
+Related records.
+
+Originating devices.
+
+Affected quantities.
+
+Financial impact.
+
+Creation time.
+
+Current state.
+
+Resolution actions.
+
+Resolution history.
+
+Only authorized users may resolve sensitive conflicts.
+
+8. TECHNOLOGY STACK EVALUATION
+
+The preferred direction is Flutter and Dart.
+
+However, evaluate the technology choices before committing to implementation, document the trade-offs, and then select the best supported option autonomously.
+
+8.1 Framework evaluation
+
+Evaluate:
+
+Flutter.
+
+.NET MAUI.
+
+Native Kotlin.
+
+Flutter is the initial preference because of:
+
+Reusable UI and business packages.
+
+Android support.
+
+Future Windows Desktop potential.
+
+Dart development ecosystem.
+
+Document the evaluation.
+
+8.2 Proposed technology stack
+
+Component
+
+Preferred technology
+
+Mobile UI
+
+Flutter
+
+Language
+
+Dart
+
+State management
+
+Riverpod
+
+Navigation
+
+go_router
+
+Local database
+
+SQLite
+
+Database integration
+
+Drift
+
+Local persistence
+
+SQLite WAL where appropriate
+
+Networking
+
+Dart networking APIs
+
+Real-time communication
+
+WebSocket or justified alternative
+
+Device discovery
+
+Android NSD / mDNS
+
+Native integration
+
+Kotlin where necessary
+
+Local encryption
+
+SQLCipher, subject to validation
+
+PDF generation
+
+Suitable Dart PDF libraries
+
+Barcode and QR
+
+Camera scanning packages
+
+Excel
+
+Suitable Dart import/export packages
+
+Future Windows
+
+Flutter Windows
+
+Future synchronization transport
+
+Compatible local peer service
+
+Use Clean Architecture and Feature-First project organization.
+
+Keep business rules independent from Flutter UI and Android-specific implementation.
+
+Do not introduce ASP.NET Core merely because it was discussed previously.
+
+ASP.NET Core may be considered later for independent services such as licensing or cloud integrations if justified.
+
+8.3 Dependency evaluation
+
+For every dependency document:
+
+Name.
+
+Current compatible version.
+
+Maintenance status.
+
+License.
+
+Android compatibility.
+
+Windows compatibility where relevant.
+
+Performance.
+
+Security.
+
+Reason for selection.
+
+Do not use abandoned dependencies without explicit justification.
+
+9. ANDROID BACKGROUND EXECUTION
+
+The synchronization engine must work reliably within Android lifecycle restrictions.
+
+Evaluate:
+
+Kotlin Foreground Service.
+
+Dart isolates.
+
+Persistent service notification.
+
+Partial Wake Locks.
+
+Wi-Fi locks where justified.
+
+Multicast locks where required.
+
+Battery optimization guidance.
+
+Network change detection.
+
+OEM background restrictions.
+
+Process termination recovery.
+
+Reconnection behavior.
+
+Research current official Android requirements, service types, target SDK requirements, and Google Play policies.
+
+Do not assume that a Flutter timer can keep synchronization running permanently.
+
+The application must:
+
+Synchronize when opened.
+
+Synchronize when connectivity becomes available and the OS permits execution.
+
+Support user-initiated synchronization.
+
+Use supported background mechanisms where justified.
+
+Display when background synchronization is restricted.
+
+Explain that automatic background execution may be limited by Android or device manufacturers.
+
+Do not claim guaranteed background execution when the operating system does not provide it.
+
+Test real devices from multiple manufacturers.
+
+10. CUSTOMER MANAGEMENT
+
+Support:
+
+Customer code.
+
+Full name.
+
+Primary phone.
+
+Additional phone numbers.
+
+Email.
+
+Address.
+
+Notes.
+
+Customer category.
+
+Credit limit.
+
+Outstanding balance.
+
+Customer history.
+
+Sales history.
+
+Repair history.
+
+Device history.
+
+Search by:
+
+Name.
+
+Phone number.
+
+Device IMEI.
+
+Serial number.
+
+Customer code.
+
+Implement duplicate-customer detection.
+
+Support controlled customer merging with complete audit history.
+
+Synchronize customer changes using the conflict rules.
+
+11. DEVICE MANAGEMENT
+
+Support:
+
+Device category.
+
+Brand.
+
+Model.
+
+Model number.
+
+Serial number.
+
+IMEI.
+
+Color.
+
+Storage capacity.
+
+Device condition.
+
+Customer ownership.
+
+Previous repairs.
+
+Notes.
+
+Images.
+
+One customer may own multiple devices.
+
+Unknown or unlisted devices must be registerable using manual descriptions.
+
+12. DEVICE COMPATIBILITY AND SMART ACCESSORIES
+
+This is a mandatory product differentiator.
+
+When a user selects a device model, display compatible accessories and spare parts.
+
+Examples:
+
+Selecting iPhone 13 should suggest:
+
+Compatible cases.
+
+Screen protectors.
+
+Chargers.
+
+Charging cables.
+
+Headphones.
+
+Other verified compatible accessories.
+
+Selecting Samsung Galaxy A54 should display its own compatible products.
+
+Build editable many-to-many relationships.
+
+Suggested entities:
+
+DeviceTypes.
+
+DeviceBrands.
+
+DeviceModels.
+
+Products.
+
+ProductModelCompatibility.
+
+CompatibilityGroups.
+
+ProductRecommendations.
+
+A product may support multiple models.
+
+A device model may have many compatible products.
+
+Do not assume nearby generations are automatically compatible.
+
+Support verified and manually configured compatibility.
+
+Recommendation interface
+
+When selecting a device in a sales invoice, show:
+
+Product name.
+
+Product code.
+
+Image.
+
+Price.
+
+Available stock.
+
+Compatibility status.
+
+Allow one-tap addition to the draft invoice.
+
+Never add suggestions automatically.
+
+Show compatibility suggestions in:
+
+Sales.
+
+Device details.
+
+Customer device history.
+
+Repair screens where relevant.
+
+Prioritize verified compatibility and availability over profit margin.
+
+13. PRODUCT BUNDLES
+
+Prepare the architecture for:
+
+Phone + case + screen protector.
+
+Repair service + required spare parts.
+
+Accessory packages.
+
+Bundle components must be editable before finalizing a transaction.
+
+Inventory deductions must occur exactly once for each component.
+
+Full bundle management may be released after the core product.
+
+14. REPAIR MANAGEMENT
+
+Support a complete repair workflow.
+
+14.1 Repair intake
+
+Record:
+
+Customer.
+
+Device.
+
+Reported problem.
+
+Initial inspection.
+
+Device condition.
+
+Screen condition.
+
+Body and back condition.
+
+Buttons and ports.
+
+Water damage indicators.
+
+Received SIM, SD card, and accessories.
+
+Photos.
+
+Date received.
+
+Expected completion date.
+
+Initial deposit.
+
+Customer notes.
+
+Data-loss disclaimer acceptance.
+
+Generate:
+
+Unique repair order number.
+
+QR code.
+
+Printable intake receipt.
+
+Shareable repair receipt.
+
+14.2 Diagnosis and estimation
+
+Record:
+
+Technician diagnosis.
+
+Recommended repair.
+
+Required spare parts.
+
+Labor.
+
+Estimated cost.
+
+Estimated duration.
+
+Customer approval.
+
+Every estimate revision must preserve history.
+
+Record approval methods:
+
+In-person.
+
+Phone.
+
+Message.
+
+Other configured method.
+
+14.3 Repair statuses
+
+Support:
+
+Received.
+
+Diagnosing.
+
+Awaiting Approval.
+
+Approved.
+
+Waiting for Parts.
+
+In Progress.
+
+Quality Check.
+
+Ready.
+
+Delivered.
+
+Rejected by Customer.
+
+Unrepairable.
+
+Cancelled.
+
+Abandoned.
+
+Define allowed status transitions and permissions.
+
+Preserve every status change.
+
+14.4 Repair completion
+
+Record:
+
+Repair performed.
+
+Parts consumed.
+
+Unused parts returned.
+
+Final cost.
+
+Warranty.
+
+Delivery.
+
+Customer or recipient confirmation.
+
+Related invoice.
+
+Payments.
+
+Outstanding balance.
+
+Delivered repairs must retain complete historical records.
+
+Repair operations must work offline.
+
+Spare part conflicts must be reconciled through the inventory conflict system.
+
+15. WARRANTY MANAGEMENT
+
+Support warranties for sold products and repair services.
+
+Record:
+
+Warranty number.
+
+Source invoice or repair order.
+
+Start date.
+
+Expiry date.
+
+Duration.
+
+Covered parts.
+
+Labor coverage.
+
+Conditions.
+
+Serial or IMEI.
+
+Warranty claims.
+
+Resolution.
+
+Rejection reason.
+
+Allow warranty lookup through:
+
+Customer phone.
+
+Invoice.
+
+Serial.
+
+IMEI.
+
+Repair number.
+
+QR code.
+
+16. PRODUCT AND INVENTORY MANAGEMENT
+
+Support:
+
+Products.
+
+Categories.
+
+SKU.
+
+Barcode.
+
+Purchase price.
+
+Selling price.
+
+Multiple price tiers.
+
+Units.
+
+Unit conversions.
+
+Stock levels.
+
+Minimum stock.
+
+Reorder quantity.
+
+Serial tracking.
+
+Expiry tracking.
+
+Warehouses.
+
+Stock movements.
+
+Product valuation.
+
+Inventory adjustments.
+
+Transfers.
+
+Stock counting.
+
+Soft device allocations.
+
+Overselling warnings.
+
+Inventory discrepancy management.
+
+All stock changes must be recorded through immutable Stock Movement records.
+
+Do not permit arbitrary direct quantity edits.
+
+All inventory corrections must use documented adjustment transactions.
+
+Inventory calculations must reconcile with movement history.
+
+17. DAMAGED AND WASTAGE MANAGEMENT
+
+Create a dedicated module.
+
+Support:
+
+Damaged items.
+
+Wastage.
+
+Expired products.
+
+Lost products.
+
+Inventory shortages.
+
+Internal consumption.
+
+Repairable damaged products.
+
+Permanently disposed products.
+
+Every record must include:
+
+Product.
+
+Quantity.
+
+Warehouse.
+
+Movement category.
+
+Reason.
+
+Unit cost.
+
+Total cost.
+
+Responsible person.
+
+Date and time.
+
+Notes.
+
+Optional images.
+
+Approval information.
+
+Status.
+
+17.1 Inventory disposition
+
+Distinguish:
+
+Available inventory.
+
+Damaged repairable inventory.
+
+Quarantined inventory.
+
+Permanently disposed inventory.
+
+Repairable damaged stock must be excluded from sellable stock.
+
+Recovered items must return through documented recovery transactions.
+
+Disposed items must create documented write-offs.
+
+17.2 Accounting integration
+
+Handle financial impacts for:
+
+Damaged stock.
+
+Expired stock.
+
+Wastage.
+
+Missing stock.
+
+Internal consumption.
+
+Disposal.
+
+Recovery costs.
+
+Never count the same loss twice.
+
+17.3 Reports
+
+Provide:
+
+Damaged quantities.
+
+Total damaged cost.
+
+Wastage by period.
+
+Losses by reason.
+
+Most frequently damaged products.
+
+Repairable stock.
+
+Disposed stock.
+
+Write-off history.
+
+18. SUPPLIER MANAGEMENT AND PURCHASING
+
+Supplier management
+
+Support:
+
+Supplier details.
+
+Contact information.
+
+Opening balance.
+
+Purchases.
+
+Returns.
+
+Supplier payments.
+
+Outstanding balances.
+
+Statements.
+
+Purchasing
+
+Support:
+
+Purchase invoices.
+
+Purchase lines.
+
+Quantities.
+
+Unit costs.
+
+Discounts.
+
+Taxes.
+
+Shipping.
+
+Additional costs.
+
+Supplier payments.
+
+Partial payments.
+
+Purchase returns.
+
+Finalized purchase receipts update inventory and accounts atomically.
+
+Purchases may be entered offline and synchronized later.
+
+19. SALES AND POS
+
+Provide a fast mobile-first POS interface.
+
+Support:
+
+Product search.
+
+Barcode scanning.
+
+Device-model selection.
+
+Compatible-product suggestions.
+
+Customer selection.
+
+Walk-in customers.
+
+Draft invoices.
+
+Held carts.
+
+Multiple invoice lines.
+
+Discounts.
+
+Taxes.
+
+Split payments.
+
+Partial payments.
+
+Cash and non-cash payment methods.
+
+Sales returns.
+
+Refunds.
+
+PDF invoices.
+
+Thermal receipts.
+
+19.1 Inventory behavior
+
+Draft invoices must not deduct stock.
+
+Finalized sales must create inventory movements exactly once.
+
+Follow Section 4 for the mandatory offline overselling policy.
+
+A sale that exceeds local allocation or locally known stock may still be finalized after warning confirmation.
+
+19.2 Invoice numbering
+
+Use globally unique internal IDs.
+
+Human-readable invoice numbers must not collide between disconnected devices.
+
+Evaluate:
+
+Device-specific numbering prefixes.
+
+Branch identifiers.
+
+Preallocated number ranges where suitable.
+
+The recommended direction is a unique device or register identifier combined with a persistent local sequence.
+
+Do not promise uninterrupted global sequential numbering during offline operation.
+
+19.3 Offline sale display
+
+Clearly distinguish:
+
+Locally confirmed.
+
+Pending synchronization.
+
+Synchronized.
+
+Needs Review.
+
+The invoice must remain valid as a local business record even before other devices receive it.
+
+20. PAYMENTS AND CASH MANAGEMENT
+
+Support:
+
+Customer payments.
+
+Supplier payments.
+
+Partial collections.
+
+Cash.
+
+Cards.
+
+Wallets.
+
+Bank transfers.
+
+Customer credits.
+
+Refunds.
+
+Cash accounts.
+
+Cash transfers.
+
+Cash shifts.
+
+Opening balances.
+
+Closing balances.
+
+Cash differences.
+
+Every payment must have a unique ID.
+
+Prevent duplicate payment application.
+
+Preserve the originating device and payment method.
+
+Distinguish physical cash drawers and device/register shifts when necessary.
+
+Do not incorrectly merge independent cash drawer balances.
+
+21. EXPENSES AND REVENUES
+
+Support:
+
+Expense categories.
+
+Expense records.
+
+Operating expenses.
+
+Other revenues.
+
+Attachments.
+
+Notes.
+
+Payment source.
+
+Reporting periods.
+
+Expense and revenue operations must work offline and synchronize later.
+
+22. ACCOUNTING
+
+Implement a reliable accounting foundation.
+
+Prefer an internal double-entry accounting ledger with a simple business-facing UI.
+
+Every posted financial document must produce balanced journal entries.
+
+Support:
+
+Assets.
+
+Liabilities.
+
+Equity.
+
+Revenue.
+
+Expenses.
+
+Accounts receivable.
+
+Accounts payable.
+
+Inventory.
+
+Cost of goods sold.
+
+VAT receivable and payable when configured.
+
+Customer deposits.
+
+Inventory losses.
+
+Warranty expenses.
+
+Cash over/short.
+
+22.1 Essential financial rules
+
+Use integer minor units and currency-aware Money value objects.
+
+Never use floating-point double for financial calculations.
+
+Define explicit rounding policies.
+
+Every journal entry must balance.
+
+Every payment must have a unique identifier.
+
+Posted records must be immutable.
+
+Corrections must use reversals or adjustment entries.
+
+Customer balances must reconcile.
+
+Supplier balances must reconcile.
+
+Cash balances must reconcile with posted movements.
+
+Inventory balances must reconcile with stock movements.
+
+Payment collection against a receivable must not create a second sale.
+
+Supplier payment must not create a second purchase.
+
+Historical invoice values must not change when catalog prices change.
+
+22.2 Offline accounting
+
+The originating device must be able to record local accounting transactions.
+
+Local journal entries must remain balanced.
+
+The synchronization architecture must preserve the originating financial records.
+
+Consolidated reporting must account for operations that have not yet synchronized.
+
+Do not present incomplete local reports as globally complete.
+
+Display a data freshness indicator and pending synchronization status.
+
+22.3 Inventory costing
+
+Evaluate:
+
+Moving weighted average.
+
+FIFO.
+
+Other suitable valuation methods.
+
+The selected method must work correctly with independent offline sales and purchases.
+
+Explain how deterministic cost calculations and concurrent events are reconciled.
+
+Do not create inconsistent accounting values on different devices.
+
+Store the original cost information associated with sold or consumed items.
+
+Transfers between warehouses must not create artificial profit.
+
+22.4 Accounting reports
+
+Provide:
+
+Profit and Loss.
+
+Balance Sheet.
+
+Trial Balance.
+
+Cash Flow where supported.
+
+Customer statements.
+
+Supplier statements.
+
+Inventory valuation.
+
+Cost of Goods Sold.
+
+Expense reports.
+
+Financial diagnostics.
+
+23. DATABASE AND DATA ARCHITECTURE
+
+Use SQLite through Drift.
+
+Create a normalized and documented schema.
+
+The database must support:
+
+Standalone mode.
+
+Multiple independent local writers across separate phones.
+
+Incremental synchronization.
+
+Operation deduplication.
+
+Conflict tracking.
+
+Recovery.
+
+Audit history.
+
+23.1 Infrastructure entities
+
+Potential entities:
+
+AppMetadata.
+
+Devices.
+
+DeviceKeys.
+
+DeviceMembership.
+
+BusinessInstances.
+
+SynchronizationPeers.
+
+DeviceSequences.
+
+OperationLog.
+
+PendingOutbox.
+
+SyncInbox.
+
+SyncCheckpoints.
+
+ReplicationAcknowledgments.
+
+Snapshots.
+
+AuditLog.
+
+ConflictRecords.
+
+ConflictResolutions.
+
+SchemaVersions.
+
+23.2 User and permission entities
+
+Users.
+
+Roles.
+
+RolePermissions.
+
+ApprovalOverrides.
+
+23.3 Customers and devices
+
+Customers.
+
+CustomerDevices.
+
+Brands.
+
+DeviceCategories.
+
+DeviceModels.
+
+DeviceFamilies.
+
+23.4 Products and compatibility
+
+Products.
+
+Categories.
+
+Units.
+
+Barcodes.
+
+PriceTiers.
+
+ProductPrices.
+
+ProductModelCompatibility.
+
+CompatibilityGroups.
+
+CompatibilityGroupModels.
+
+ProductRecommendations.
+
+Bundles.
+
+BundleItems.
+
+23.5 Inventory
+
+Warehouses.
+
+InventoryBalances.
+
+ProductCosts.
+
+StockMovements.
+
+StockLots.
+
+ProductSerials.
+
+StockTransfers.
+
+StockCounts.
+
+StockCountLines.
+
+InventoryAllocations.
+
+DamageRecords.
+
+DamageLines.
+
+DamageReasons.
+
+23.6 Purchasing
+
+Suppliers.
+
+PurchaseInvoices.
+
+PurchaseInvoiceLines.
+
+PurchasePayments.
+
+PurchaseReturns.
+
+PurchaseOrders.
+
+23.7 Sales
+
+SalesInvoices.
+
+SalesInvoiceLines.
+
+SalesReturns.
+
+SalesReturnLines.
+
+Quotes.
+
+23.8 Payments and accounting
+
+Payments.
+
+PaymentAllocations.
+
+CashAccounts.
+
+CashTransfers.
+
+Shifts.
+
+Expenses.
+
+ExpenseCategories.
+
+Accounts.
+
+JournalEntries.
+
+JournalLines.
+
+FiscalPeriods.
+
+23.9 Repairs and warranty
+
+RepairOrders.
+
+RepairLines.
+
+RepairEstimates.
+
+RepairApprovals.
+
+RepairStatusHistory.
+
+RepairAttachments.
+
+Warranties.
+
+WarrantyClaims.
+
+TechnicianAssignments.
+
+You may refine the schema.
+
+Avoid unnecessary duplicate tables.
+
+For critical entities define:
+
+Primary keys.
+
+Foreign keys.
+
+Unique constraints.
+
+Indexes.
+
+Audit fields.
+
+Creation and modification metadata.
+
+Archival strategy.
+
+Synchronization metadata.
+
+Conflict metadata where applicable.
+
+Every migration must be versioned and tested.
+
+Historical financial and inventory records must remain immutable.
+
+24. ARCHITECTURE AND PROJECT STRUCTURE
+
+Use Clean Architecture and Feature-First organization.
+
+Keep the business core independent from Flutter and Android implementation details.
+
+Suggested packages:
+
+packages/core_kernel
+
+Money.
+
+Quantity.
+
+UUIDs.
+
+Clock abstractions.
+
+Canonical serialization.
+
+Common result types.
+
+packages/domain
+
+Domain models.
+
+Commands.
+
+Business rules.
+
+Policies.
+
+Domain events.
+
+packages/state_machine
+
+Command handlers.
+
+Business state transitions.
+
+Deterministic application logic.
+
+Transaction coordination.
+
+packages/persistence_drift
+
+Drift database.
+
+DAO implementations.
+
+Migrations.
+
+Snapshots.
+
+packages/sync_core
+
+Operation identity.
+
+Replication metadata.
+
+Synchronization protocol.
+
+Anti-entropy logic.
+
+Version tracking.
+
+Deduplication.
+
+Conflict detection.
+
+packages/sync_transport
+
+Local networking.
+
+Device discovery.
+
+Pairing.
+
+WebSocket or selected transport.
+
+Reconnection.
+
+Chunked transfers.
+
+packages/security
+
+Authentication.
+
+Authorization.
+
+Device identity.
+
+Cryptography.
+
+Backup encryption.
+
+packages/reporting
+
+Business reports.
+
+Financial reports.
+
+Export services.
+
+packages/documents
+
+PDF.
+
+Receipts.
+
+Thermal printing.
+
+Labels and QR codes.
+
+apps/mobile_app
+
+Flutter application.
+
+Feature modules.
+
+UI.
+
+Navigation.
+
+State management.
+
+Future reserved applications:
+
+apps/desktop_app
+
+apps/cloud_service
+
+Do not build Desktop or cloud infrastructure in R1.
+
+Repositories must not duplicate financial business rules.
+
+All modules must use the same command pipeline.
+
+25. ARABIC USER INTERFACE AND EXPERIENCE
+
+Build a practical Arabic-first repair-center interface.
+
+Requirements:
+
+Full RTL.
+
+Material 3 or justified design system.
+
+Light and dark modes.
+
+Responsive layout.
+
+Support small and large Android phones.
+
+Tablet support.
+
+Accessible text.
+
+Consistent typography.
+
+Touch-friendly controls.
+
+Fast search.
+
+Loading states.
+
+Error states.
+
+Empty states.
+
+Permission-aware actions.
+
+Required screens
+
+Splash.
+
+Onboarding.
+
+Operating-mode setup.
+
+Device enrollment.
+
+Pairing.
+
+Login and security.
+
+Dashboard.
+
+Customers.
+
+Customer details.
+
+Customer devices.
+
+Device models.
+
+Compatibility management.
+
+Products.
+
+Product details.
+
+Inventory.
+
+Stock movements.
+
+Soft allocations.
+
+Inventory discrepancies.
+
+Damaged and wastage management.
+
+Suppliers.
+
+Purchases.
+
+Sales and POS.
+
+Compatible accessories.
+
+Invoices.
+
+Payments.
+
+Cash management.
+
+Expenses.
+
+Repair orders.
+
+Repair intake.
+
+Diagnosis and estimates.
+
+Customer approval.
+
+Repair completion.
+
+Warranty.
+
+Reports.
+
+Backup and restore.
+
+Connected devices.
+
+Synchronization status.
+
+Pending operations.
+
+Needs Review.
+
+Conflict details.
+
+Diagnostics.
+
+Settings.
+
+Synchronization status
+
+The owner must clearly see:
+
+Configured number of devices.
+
+Enrolled devices.
+
+Online devices.
+
+Offline devices.
+
+Current device.
+
+Last successful synchronization.
+
+Pending operations.
+
+Received operations.
+
+Synchronization progress.
+
+Failed operations.
+
+Conflicts requiring attention.
+
+Data freshness.
+
+Use clear Arabic explanations rather than technical terminology alone.
+
+26. SECURITY
+
+Implement security as part of the architecture.
+
+Requirements:
+
+Secure user authentication.
+
+Password hashing.
+
+PIN protection.
+
+Role-based permissions.
+
+Persistent device identity.
+
+Trusted device management.
+
+Secure pairing.
+
+Device revocation.
+
+Authenticated local connections.
+
+TLS or another justified authenticated encryption mechanism.
+
+Replay protection.
+
+Secure backup encryption.
+
+Android Keystore integration.
+
+Sensitive-data protection.
+
+Immutable audit logs.
+
+A local Wi-Fi network must not automatically be considered trusted.
+
+An unknown device must never join automatically.
+
+A fourth or additional device must be explicitly paired and authorized.
+
+Revoked devices must be rejected according to documented membership and synchronization rules.
+
+Passwords and encryption secrets must never be stored in plain text.
+
+A disconnected device cannot instantly learn about a revocation. Define and document how its subsequent reconnection is handled, including whether operations created after revocation require quarantine and review.
+
+27. BACKUP AND RECOVERY
+
+Replication is not a replacement for backup.
+
+A corrupted event can be replicated to every device.
+
+Implement:
+
+Manual backup.
+
+Scheduled backup.
+
+Automatic backup before migrations.
+
+Encrypted backups.
+
+Backup verification.
+
+Restore preview.
+
+Database integrity checks.
+
+Device replacement.
+
+Standalone restore.
+
+Full business restore.
+
+Snapshot recovery.
+
+Attachment recovery.
+
+Support exporting to:
+
+User-selected folders.
+
+External storage.
+
+USB through supported file transfer.
+
+Android share functionality.
+
+Backups must be independent of individual devices.
+
+Preserve repair images and attachments.
+
+Warn users clearly about encryption-password loss.
+
+Test full backup and restore round trips on a fresh installation.
+
+Never allow restoring an old backup in a way that creates duplicate device operation IDs or reuses an already-consumed sequence range.
+
+28. FUTURE WINDOWS AND CLOUD SUPPORT
+
+Desktop is not part of the initial release.
+
+However, the business core must support a future Windows application.
+
+Evaluate Flutter Windows.
+
+The future Windows version should reuse:
+
+Domain logic.
+
+Business rules.
+
+Commands.
+
+Database contracts.
+
+Synchronization contracts.
+
+Reporting logic.
+
+Future cloud support may provide optional remote backup or remote access.
+
+It must not become a mandatory dependency for local operations.
+
+Do not build cloud infrastructure in R1.
+
+Do not introduce unnecessary Android-only APIs into the domain layer.
+
+29. INDEPENDENT PRODUCT INNOVATION
+
+Do not simply implement the listed requirements.
+
+Act as an independent product strategist.
+
+Propose at least 15 useful additional features.
+
+For each proposal provide:
+
+Feature name.
+
+Business problem.
+
+Proposed behavior.
+
+Expected customer value.
+
+Technical complexity.
+
+Dependencies.
+
+Data requirements.
+
+Risk.
+
+Suggested release.
+
+Essential or optional classification.
+
+Evaluate:
+
+QR repair tickets.
+
+Barcode scanning.
+
+Repair warranty claims.
+
+Customer follow-up.
+
+Overdue repair reminders.
+
+Customer loyalty.
+
+Technician productivity.
+
+Repair quality-control checklists.
+
+Accessory bundles.
+
+Supplier price comparison.
+
+Stock forecasting.
+
+Product compatibility suggestions.
+
+Profitability analysis.
+
+Cash closing.
+
+Employee shifts.
+
+Advanced repair estimates.
+
+Customer notification templates.
+
+Excel import/export.
+
+Multi-warehouse support.
+
+Serial number history.
+
+Repeat-business analysis.
+
+Digital repair receipts.
+
+Inventory discrepancy analytics.
+
+Propose additional original features.
+
+Identify 5 to 10 genuine product differentiators.
+
+Classify each recommendation as:
+
+MVP.
+
+R1.1.
+
+Future.
+
+Not Recommended.
+
+Do not automatically expand the required project scope. Keep significant optional additions in the roadmap; implement them only when they are necessary for a stated requirement or are low-risk and do not compromise delivery.
+
+30. IMPLEMENTATION PHASES
+
+Implement the system incrementally.
+
+Do not attempt to build the whole product in one uncontrolled operation.
+
+Phase 0 – Architecture and Technical Proofs
+
+No production business application implementation yet.
+
+Deliver:
+
+Critical architecture analysis.
+
+Architecture Decision Records.
+
+Database design.
+
+Offline-first synchronization design.
+
+Operation/event model.
+
+Conflict-resolution model.
+
+Soft inventory allocation design.
+
+Accounting architecture.
+
+Security assessment.
+
+Risk register.
+
+Development environment verification.
+
+New repository skeleton.
+
+CI scripts.
+
+Product roadmap.
+
+Technical spikes
+
+Execute and document:
+
+Flutter and Drift integration.
+
+SQLite durability and WAL feasibility.
+
+SQLCipher feasibility.
+
+Local persistent operation journal.
+
+Atomic business transaction and outbox.
+
+Local HTTP/WebSocket server.
+
+Network discovery.
+
+QR device pairing.
+
+TLS and device authentication.
+
+Incremental synchronization.
+
+Anti-entropy synchronization.
+
+Deduplication.
+
+Conflict detection.
+
+Snapshot recovery.
+
+Long-disconnected device recovery.
+
+Device addition and removal.
+
+Arabic PDF generation.
+
+Printing feasibility.
+
+Performance tests with multiple simulated nodes.
+
+Required offline sale proof
+
+Build a technical proof that demonstrates:
+
+Device A can create a sale without Wi-Fi.
+
+Device B can create another sale without Wi-Fi.
+
+Both operations are durably persisted.
+
+Both sales receive unique IDs.
+
+Both operations remain present after application restart.
+
+Devices later connect.
+
+Operations synchronize.
+
+Duplicate message delivery does not duplicate sales.
+
+Inventory is recalculated.
+
+Overselling is detected.
+
+A Needs Review record is created where appropriate.
+
+No original sale is deleted.
+
+Multiple-device synchronization proof
+
+Test with simulated devices representing:
+
+1 device.
+
+2 devices.
+
+3 devices.
+
+5 devices.
+
+10 devices.
+
+Use physical Android devices wherever available.
+
+Do not claim physical-device testing based only on simulation.
+
+Test:
+
+Multiple offline sales.
+
+Independent customer creation.
+
+Concurrent customer edits.
+
+Purchase receipt.
+
+Payment.
+
+Repair intake.
+
+Repair parts consumption.
+
+Network interruption.
+
+Router restart.
+
+Device termination.
+
+Device restart.
+
+Long disconnection.
+
+Reconnection.
+
+Duplicate messages.
+
+Missing operations.
+
+Snapshot recovery.
+
+Device replacement.
+
+AUTOMATIC CHECKPOINT G0 — NO HUMAN APPROVAL REQUIRED
+
+Do not stop. Record and present the following evidence, fix any actionable failures, and continue automatically once the Phase 0 exit criteria are met.
+
+Present:
+
+Architecture.
+
+ADRs.
+
+Technical proof results.
+
+Logs.
+
+Benchmarks.
+
+Limitations.
+
+Risks.
+
+Alternatives.
+
+Go / No-Go recommendation.
+
+After the Phase 0 acceptance criteria pass, start Phase 1 automatically. Do not wait for approval.
+
+Phase 1 – Core Kernel
+
+Implement:
+
+Money and Quantity value objects.
+
+UUID generation.
+
+Clock abstraction.
+
+Canonical serialization.
+
+Database infrastructure.
+
+Migrations.
+
+Command pipeline.
+
+Applied-operation tracking.
+
+Audit system.
+
+Permissions.
+
+Settings.
+
+User authentication.
+
+Inventory ledger primitives.
+
+Accounting posting primitives.
+
+Backup foundation.
+
+Arabic localization.
+
+RTL design system.
+
+Application shell.
+
+Standalone and multi-device modes must use the same business command pipeline.
+
+Phase 2 – Production Synchronization Engine
+
+Implement:
+
+Variable device membership.
+
+Device pairing.
+
+Device identity.
+
+Authentication.
+
+Local network discovery.
+
+Operation journal.
+
+Persistent outbox.
+
+Sync inbox.
+
+Incremental synchronization.
+
+Anti-entropy.
+
+Deduplication.
+
+Conflict detection.
+
+Snapshots.
+
+Device recovery.
+
+Device replacement.
+
+Device revocation.
+
+Synchronization dashboard.
+
+Needs Review module.
+
+Build and test a real business vertical slice:
+
+Create customer.
+
+Create product.
+
+Receive stock.
+
+Create repair order.
+
+Perform sale.
+
+Receive payment.
+
+Generate balanced journal entries.
+
+Verify complete synchronization between multiple independent devices.
+
+AUTOMATIC CHECKPOINT G2 — NO HUMAN APPROVAL REQUIRED
+
+Do not stop. Present and record evidence that the synchronization engine works on physical Android devices when such devices are available. If they are unavailable, run all feasible simulator and automated tests, mark physical-device validation as pending, and continue implementation without claiming that this validation passed.
+
+Show:
+
+Offline operation tests.
+
+Successful synchronization.
+
+Duplicate-message tests.
+
+Concurrent sales conflict.
+
+Inventory reconciliation.
+
+Long-disconnection recovery.
+
+Snapshot recovery.
+
+Device enrollment and revocation.
+
+Security results.
+
+Continue automatically to all remaining business modules after the checkpoint. Do not certify R1.0 as production-ready until mandatory physical-device validation has actually passed.
+
+Phase 3 – Customers, Devices and Product Catalog
+
+Implement:
+
+Customer management.
+
+Device management.
+
+Brands.
+
+Device models.
+
+Categories.
+
+Products.
+
+Barcodes.
+
+Units.
+
+Price tiers.
+
+Device compatibility.
+
+Compatibility management.
+
+Smart recommendation service.
+
+Search.
+
+Excel import/export.
+
+Phase 4 – Inventory and Purchasing
+
+Implement:
+
+Warehouses.
+
+Stock movements.
+
+Stock balances.
+
+Stock valuation.
+
+Soft allocations.
+
+Overselling warnings.
+
+Inventory discrepancy detection.
+
+Inventory conflict resolution.
+
+Purchase invoices.
+
+Suppliers.
+
+Supplier payments.
+
+Transfers.
+
+Stock counting.
+
+Inventory reports.
+
+Low-stock alerts.
+
+Phase 5 – Sales and Payments
+
+Implement:
+
+POS.
+
+Sales invoices.
+
+Sales returns.
+
+Payments.
+
+Customer balances.
+
+Discounts.
+
+Split payments.
+
+Cash shifts.
+
+Compatible accessory suggestions.
+
+Printing.
+
+PDF invoices.
+
+All sales must follow Section 4.
+
+Phase 6 – Repair Management and Warranty
+
+Implement:
+
+Repair intake.
+
+Condition checklist.
+
+Images.
+
+Estimates.
+
+Customer approvals.
+
+Diagnosis.
+
+Technicians.
+
+Parts consumption.
+
+Status history.
+
+Delivery.
+
+Repair invoicing.
+
+Warranty.
+
+Warranty claims.
+
+QR identification.
+
+Phase 7 – Damaged and Wastage Management
+
+Implement:
+
+Damaged inventory.
+
+Expired products.
+
+Wastage.
+
+Missing stock.
+
+Internal consumption.
+
+Repairable damaged inventory.
+
+Recovery.
+
+Disposal.
+
+Approval workflows.
+
+Financial integration.
+
+Reports.
+
+Phase 8 – Finance and Reporting
+
+Implement:
+
+Expenses.
+
+Other revenues.
+
+Accounting reports.
+
+Profit and Loss.
+
+Trial Balance.
+
+Balance Sheet.
+
+Cash management.
+
+Customer statements.
+
+Supplier statements.
+
+Profitability analysis.
+
+Technician performance.
+
+Inventory valuation.
+
+Period closing.
+
+Phase 9 – Productization and Hardening
+
+Implement:
+
+Final UI polish.
+
+Arabic documents.
+
+Printing improvements.
+
+Onboarding.
+
+Help screens.
+
+Backup automation.
+
+Diagnostics.
+
+Synchronization observability.
+
+Accessibility.
+
+Security audit.
+
+Performance optimization.
+
+Long-duration synchronization tests.
+
+Real-device compatibility matrix.
+
+Phase 10 – Commercial R1.0 Release
+
+The first release must support:
+
+Standalone operation on one phone.
+
+Multiple independent offline devices.
+
+Configurable device enrollment.
+
+Automatic local network synchronization.
+
+Offline sales with warning-based stock conflict handling.
+
+Customer management.
+
+Repairs.
+
+Inventory.
+
+Purchasing.
+
+Sales.
+
+Payments.
+
+Accounting.
+
+Damaged and wastage management.
+
+Reports.
+
+Backup and restore.
+
+Do not release the system merely because it works on one device.
+
+All critical multi-device requirements must pass their acceptance tests.
+
+If a critical synchronization problem remains unresolved, document a clearly labeled standalone-only fallback as a reduced-scope option. Do not represent it as satisfying the full R1.0 requirements, and do not claim the full commercial release is ready.
+
+31. TESTING AND ACCEPTANCE CRITERIA
+
+31.1 Unit testing
+
+Test:
+
+Value objects.
+
+Business rules.
+
+Financial calculations.
+
+Inventory calculations.
+
+Compatibility rules.
+
+Repair workflows.
+
+Payment processing.
+
+Stock write-offs.
+
+Journal posting.
+
+Idempotency.
+
+Serialization.
+
+Operation identity.
+
+Conflict detection.
+
+Conflict resolution.
+
+Aim for at least 90% line coverage in domain and state-machine packages.
+
+31.2 Property and invariant testing
+
+Continuously verify:
+
+Inventory balances equal recorded stock movements.
+
+Inventory valuation reconciles.
+
+No duplicate operation application.
+
+Every journal entry balances.
+
+Customer balances reconcile.
+
+Supplier balances reconcile.
+
+Posted records remain immutable.
+
+Operation replay is deterministic.
+
+No confirmed local operation disappears.
+
+All valid synchronized replicas converge.
+
+Same event is not applied twice.
+
+Event history is preserved.
+
+31.3 Standalone acceptance
+
+Verify:
+
+Full local business functionality.
+
+Durable storage.
+
+Financial correctness.
+
+Inventory correctness.
+
+Backup and restore.
+
+Application termination during transactions.
+
+Duplicate prevention.
+
+Arabic printing.
+
+Search performance.
+
+Database migrations.
+
+31.4 Multi-device acceptance
+
+Verify:
+
+Device enrollment.
+
+Secure pairing.
+
+Full replication.
+
+Local operation while offline.
+
+Automatic synchronization when connected.
+
+Multiple independent writers.
+
+Long disconnection.
+
+Reconnection.
+
+Incremental synchronization.
+
+Duplicate delivery.
+
+Network interruption.
+
+Router restart.
+
+Device restart.
+
+Device revocation.
+
+Device replacement.
+
+Snapshot recovery.
+
+Conflict handling.
+
+31.5 Critical inventory conflict tests
+
+Mandatory scenario:
+
+Initial stock equals one unit.
+
+Device A goes offline.
+
+Device B goes offline.
+
+Both devices independently sell the same product.
+
+Both local transactions are completed.
+
+Both transactions survive application restart.
+
+Devices reconnect.
+
+Both operations synchronize.
+
+Each operation is applied once.
+
+The consolidated stock becomes negative by the appropriate quantity.
+
+The system creates a conflict or shortage record.
+
+The original invoices remain intact.
+
+The system provides a corrective workflow.
+
+A documented adjustment or other approved resolution is recorded.
+
+Inventory and accounting reports reconcile after resolution.
+
+This test is critical.
+
+Do not alter the result to make it appear that offline double-selling was prevented.
+
+31.6 Synchronization simulator
+
+Implement deterministic simulation with:
+
+Message loss.
+
+Message duplication.
+
+Reordering.
+
+Delay.
+
+Network partitions.
+
+Crash and restart.
+
+Persistent state.
+
+Clock skew.
+
+Randomized scenarios.
+
+Variable device counts.
+
+Run at least 10,000 seeded scenarios.
+
+Verify:
+
+Eventual convergence when communication becomes available and all required histories remain recoverable.
+
+No duplicate business effects.
+
+No lost acknowledged local operations.
+
+Correct conflict detection.
+
+Safe snapshot recovery.
+
+Consistent deterministic projections.
+
+Use intentionally broken-rule tests to ensure important tests detect invalid synchronization behavior.
+
+31.7 Business-mode testing
+
+Every business feature must be tested in:
+
+Standalone mode.
+
+Multi-device mode with two devices.
+
+Multi-device mode with three devices.
+
+Multi-device simulated environments with five and ten devices.
+
+Do not consider a feature complete merely because it works in Standalone mode.
+
+32. PERFORMANCE REQUIREMENTS
+
+Test using realistic datasets.
+
+Reference workload:
+
+50,000 products.
+
+20,000 customers.
+
+200,000 stock movements.
+
+100,000 invoices.
+
+Initial targets:
+
+Cold start under 3 seconds on an agreed mid-range device.
+
+Paginated list rendering under 150 ms.
+
+Search results under 200 ms.
+
+POS add-line response under 100 ms.
+
+Typical monthly report under 3 seconds.
+
+These are targets, not assumptions.
+
+Document:
+
+Hardware.
+
+Android version.
+
+Dataset.
+
+Sample sizes.
+
+Test methodology.
+
+Actual measurements.
+
+For multi-device scaling, measure:
+
+Synchronization throughput.
+
+Network bandwidth.
+
+CPU utilization.
+
+Memory usage.
+
+Database growth.
+
+Initial synchronization time.
+
+Incremental synchronization time.
+
+Recovery time after long disconnection.
+
+Do not sacrifice data correctness for performance.
+
+33. DOCUMENTATION REQUIREMENTS
+
+Maintain:
+
+ARCHITECTURE.md
+
+DB_SCHEMA.md
+
+COMMANDS.md
+
+DOMAIN_RULES.md
+
+SYNC_PROTOCOL.md
+
+DEVICE_MEMBERSHIP.md
+
+CONFLICT_RESOLUTION.md
+
+INVENTORY_POLICY.md
+
+ACCOUNTING.md
+
+SECURITY.md
+
+BACKUP_RESTORE.md
+
+TEST_PLAN.md
+
+ROADMAP.md
+
+ASSUMPTIONS.md
+
+BLOCKERS.md
+
+RISK_REGISTER.md
+
+DEVICE_COMPATIBILITY.md
+
+adr/
+
+docs/progress/PHASE_N.md
+
+Include an Arabic user-guide outline.
+
+Keep documentation synchronized with the implementation.
+
+34. CODING AGENT EXECUTION RULES
+
+When executing implementation:
+
+Inspect the environment first.
+
+Verify Flutter, Dart, Android SDK, Java, Gradle, and build tools.
+
+Use compatible stable versions.
+
+Read official documentation.
+
+Create a new repository from scratch.
+
+Create architecture documents before production coding.
+
+Use Git with meaningful commits.
+
+Implement one phase at a time.
+
+Write tests with every feature.
+
+Run formatting and analyzer checks.
+
+Maintain versioned migrations.
+
+Never skip failing tests.
+
+Never use fake production repositories.
+
+Never put business logic directly inside Flutter widgets.
+
+Never create duplicate financial business rules.
+
+Never lose a confirmed local operation.
+
+Never duplicate an operation during synchronization.
+
+Never silently discard an inventory conflict.
+
+Never delete immutable financial history.
+
+Never bypass permission checks.
+
+Never represent pending synchronization as completed synchronization.
+
+Never introduce a mandatory centralized server for normal local operations.
+
+Never introduce mandatory quorum for local sales.
+
+Never block sales solely because a device exceeded its soft inventory allocation.
+
+Never hide negative stock or shortage conditions.
+
+Never declare a phase complete while its required acceptance criteria are failing. Fix the failures and retest; once the criteria pass, proceed automatically without seeking approval. If an external dependency makes a test impossible, record it as unverified, continue independent work, and do not claim full release readiness.
+
+When physical hardware testing is required, state exactly what must be connected and provide scripts, instructions, and expected results.
+
+Do not pretend to test physical devices when only a simulator was used.
+
+Do not fabricate performance measurements or test results.
+
+35. FIRST RESPONSE AND AUTONOMOUS EXECUTION PROTOCOL
+
+The first work sequence must begin with environment inspection and a critical analysis of this complete specification. Do not begin production business-module coding before the Phase 0 architecture and technical-proof work is completed.
+
+Analyze and document:
+
+Contradictions.
+
+Missing requirements.
+
+Technical risks.
+
+Android limitations.
+
+Multi-device synchronization concerns.
+
+Database concerns.
+
+Offline operation risks.
+
+Financial risks.
+
+Inventory overselling risks.
+
+Security risks.
+
+Backup and recovery risks.
+
+Unclear assumptions.
+
+Better architectural alternatives.
+
+Produce and maintain:
+
+Architecture summary.
+
+Technology evaluation and selected stack.
+
+Architecture Decision Records (ADRs).
+
+Database design and migrations plan.
+
+Configurable multi-device architecture.
+
+Offline transaction model.
+
+Synchronization protocol.
+
+Event and operation model.
+
+Conflict-resolution design.
+
+Soft inventory allocation design.
+
+Accounting and inventory costing policy.
+
+Product feature analysis.
+
+At least 15 independent product recommendations.
+
+Five to ten product differentiators.
+
+Phase 0 implementation and test plan.
+
+Risk register.
+
+Clear, measurable acceptance criteria.
+
+Go / No-Go assessment for each technical decision, with a documented fallback where needed.
+
+Execute Phase 0 first, including the required technical proofs. Do not stop after presenting the Phase 0 report. When Phase 0 exit criteria pass, immediately begin Phase 1 and continue sequentially through every remaining phase until the complete implementation and release-hardening work is finished or a genuine external/platform limitation prevents a specific task.
+
+AUTOMATIC CHECKPOINT G0 — NOT A STOP OR APPROVAL GATE
+
+Present the Phase 0 architecture, ADRs, proof results, logs, benchmarks, limitations, risks, alternatives, and Go / No-Go assessment in the project documentation and progress report. Resolve all actionable failures. Then proceed automatically to Phase 1 when its exit criteria are met. Never wait for user approval.
+
+AUTOMATIC CHECKPOINT G2 — NOT A STOP OR APPROVAL GATE
+
+After implementing the production synchronization engine, run the full synchronization acceptance suite, including physical Android device tests when devices are available. Record offline operation, synchronization, duplicate delivery, concurrent sales, inventory reconciliation, long-disconnection recovery, snapshot recovery, enrollment, revocation, and security results.
+
+When physical devices are available, execute and record the real-device tests. When they are not available, run the deterministic multi-node simulator and all feasible automated tests, clearly mark physical-device validation as PENDING, provide exact device test instructions, and continue automatically with Phase 3 and all independent business modules. Do not claim that simulation proves physical-device behavior. Do not certify or label R1.0 production-ready until all mandatory real-device and release acceptance criteria have actually passed.
+
+After the G2 checkpoint, continue automatically through Phases 3–10. No human approval is required between phases. A failed test means diagnose, repair, and retest—not stop and ask permission. A truly unavailable external dependency must be documented as a blocker while all independent work continues.
+
+FINAL SUCCESS DEFINITION
+
+The final product must be a real, stable, Arabic-first commercial Repair Center Management Application.
+
+The owner must be able to install the application on a configurable number of phones.
+
+Each phone must be able to operate independently without Wi-Fi or Internet.
+
+Sales, customer management, payments, repair intake, purchases, and other approved local business operations must not require other phones to be online.
+
+When the local network becomes available, the devices must synchronize their missing operations automatically.
+
+Every device must retain its own durable history.
+
+Inventory conflicts caused by independent offline sales must be detected and presented for reconciliation.
+
+The application must allow offline sales even when the locally known or allocated stock is insufficient, after displaying a warning. It must not block the sale solely because the device exceeded its soft inventory allocation.
+
+The application must preserve all original sales and payments, prevent duplicate operation application, and provide explicit correction workflows.
+
+The number of devices must be configurable and must not be permanently fixed to two or three.
+
+The system must use one consistent business core for standalone and multi-device operation.
+
+It must support:
+
+Customers.
+
+Devices.
+
+Repairs.
+
+Accessories.
+
+Purchasing.
+
+Inventory.
+
+Damaged goods.
+
+Wastage.
+
+Sales.
+
+Payments.
+
+Accounting.
+
+Reports.
+
+Backup and restore.
+
+Multi-device synchronization.
+
+The product must be designed for future Windows Desktop and optional Cloud expansion without rewriting the business core.
+
+Think independently.
+
+Challenge weak assumptions.
+
+Research and prove technical decisions.
+
+Preserve business reality.
+
+Never fabricate implementation or test results.
+
+Build only what has been properly specified, implemented, and tested.
+
+YOUR FIRST TASK IS PHASE 0 ANALYSIS AND TECHNICAL PROOFS. DO NOT START BUILDING THE FULL APPLICATION IMMEDIATELY.
+
+# NETWORK USAGE AND DOWNLOAD CONTROL — AUTONOMOUS
+
+1. Before downloading or installing anything, inspect the existing development environment.
+2. Reuse installed SDKs, cached dependencies, and existing tools whenever possible.
+3. Install or download tools and dependencies that are genuinely required to complete the specified project, without asking the user for approval, provided the environment permits it.
+4. Before every major download, estimate its size, verify that the source is official or otherwise trustworthy, check available disk space, and document why it is required.
+5. Prefer lightweight technical proofs when they provide equivalent evidence; do not avoid a necessary tool merely to avoid a download.
+6. Clone large repositories only when technically necessary. Prefer official, minimal repositories and shallow clones where appropriate.
+7. Use official documentation and targeted web research for current platform and dependency behavior.
+8. Reuse caches and avoid repeatedly downloading the same dependency.
+9. A download larger than 250 MB is not an approval gate. Proceed without asking only when it is essential, its source and integrity can be verified, sufficient disk space exists, and the environment allows it. Otherwise document the exact limitation and continue with every feasible task that does not depend on that download.
+10. Never download executable files from untrusted sources, disable security protections to force an installation, or overwrite an existing SDK/project without a recoverable backup.
+11. Do not request permission to continue. If an operation is unavailable in the current environment, record the blocker and use a safe alternative where possible.
+12. Provide a summary of actual downloads and estimated network usage at the end of each phase.
